@@ -480,21 +480,23 @@ body::after {
 .navbar {
     position: fixed;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     top: 0;
     left: 0;
     width: 100%;
-    padding: 0 2.25rem;
-    padding-top: 2.5rem;
+    padding: 0 1.25rem;
+    height: 80px;
     z-index: 1100;
     background-color: transparent;
 }
 
 .navbar .logo-name {
-    align-self: start;
-    transform: translateY(-8px);
+    display: flex;
+    align-items: center;
     transition: opacity 220ms ease, transform 220ms ease;
     text-decoration: none;
+    transform: none;
 }
 
 .navbar .logo-name:visited,
@@ -505,7 +507,7 @@ body::after {
 
 body.nf-logo-visible .navbar .logo-name {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
     pointer-events: auto;
 }
 
@@ -515,20 +517,14 @@ body.nf-logo-visible {
 
 body.nf-nav-open .navbar .logo-name {
     opacity: 0 !important;
-    transform: translateY(-8px) !important;
+    transform: none !important;
     pointer-events: none !important;
 }
 
-.nf-logo-text {
-    font-family: "Jost", sans-serif;
-    font-weight: 300;
-    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--nf-fg, #fff);
-    line-height: 1;
+.nf-logo-img {
     display: block;
-    text-decoration: none;
+    height: auto;
+    width: clamp(160px, 18vw, 240px);
 }
 
 

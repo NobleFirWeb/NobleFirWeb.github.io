@@ -65,8 +65,6 @@ body {
 }
 
 .cs-intro__title em {
-    font-weight: 300;
-    color: #10302b;
     font-style: normal;
 }
 
@@ -263,11 +261,11 @@ body {
    PROJECT GOALS
 ══════════════════════════════════════════════ */
 .cs-goals {
-    padding: 12vh 7% 10vh;
+    padding: 12vh 12.5% 10vh;
 }
 
 .cs-goals__inner {
-    max-width: 1400px;
+    max-width: 1600px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
