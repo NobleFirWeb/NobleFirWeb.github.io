@@ -176,8 +176,8 @@ body {
 .cs-overview__body {
     font-family: 'Inter', sans-serif;
     font-weight: 300;
-    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
-    line-height: 1.75;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    line-height: 1.5;
     color: var(--nf-fg);
     max-width: 78ch;
 }

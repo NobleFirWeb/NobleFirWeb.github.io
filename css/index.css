@@ -729,7 +729,7 @@ body.nf-loading {
 .svc {
     width: 100%;
     height: 100%;
-    margin: 5% 0;
+    margin: 2.5% 0 5%;
     background: var(--nf-bg);
     color: #fff;
     padding: 6vh 5% 8vh;
@@ -763,7 +763,6 @@ body.nf-loading {
 .svc__footer {
     display: flex;
     justify-content: flex-end;
-    padding-top: 3vh;
 }
 
 .svc__kicker {
@@ -802,6 +801,7 @@ body.nf-loading {
 }
 
 /* red underline crawl */
+/* Underline — JS swaps origin so enter goes L→R and exit continues L→R */
 .svc__link::after {
     content: '';
     position: absolute;
@@ -812,11 +812,18 @@ body.nf-loading {
     background: var(--nf-red);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.35s ease;
+    transition: transform 0.4s ease;
 }
 
-.svc__link:hover::after {
+.svc__link.svc--hovering::after {
     transform: scaleX(1);
+    transform-origin: left center;
+}
+
+.svc__link.svc--leaving::after {
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.4s ease;
 }
 
 .svc__link:hover {
@@ -2086,22 +2093,18 @@ body.nf-loading {
 
 .nf-gem {
     width: clamp(72px, 10vw, 200px);
-    height: auto;
+    height: clamp(72px, 10vw, 200px);
     flex-shrink: 0;
-    animation: gem-spin 8s linear infinite;
     margin: 0 clamp(32px, 5vw, 80px);
-}
-
-@keyframes gem-spin {
-    from { transform: rotateY(0deg); }
-    to   { transform: rotateY(360deg); }
+    --progress-bar-height: 0px;
+    background: transparent;
 }
 
 /* Scoped to beat .scroll div span without !important */
 .nf-marquee-item .nf-marquee-phrase {
     display: inline;
     font-family: "Inter", sans-serif;
-    font-size: clamp(1.4rem, 3vw, 4rem);
+    font-size: clamp(2rem, 4vw, 5.75rem);
     font-weight: 400;
     letter-spacing: -0.02em;
     color: var(--nf-fg);

@@ -729,7 +729,7 @@ function initTabSystem(){
     const headline = document.getElementById("heroHeadline");
     if (!hero || !headline) return;
 
-    const maxRise = window.innerHeight * 0.20;
+    const maxRise = window.innerHeight * 0.08;
 
     // Pin hero; drive headline rise directly from pin progress to avoid offset bug
     ScrollTrigger.create({
@@ -917,7 +917,7 @@ function initTabSystem(){
     const statement = document.querySelector(".nf-values__statement");
     const kicker    = document.querySelector(".nf-values__kicker");
     const count     = document.querySelector(".nf-values__count");
-    const cards     = document.querySelectorAll(".nf-bento__card");
+    const cards     = document.querySelectorAll(".nf-bento__title");
     const ctaText   = document.querySelector(".nf-values__cta-text");
 
     if (!headline) return;
@@ -1306,6 +1306,18 @@ function initServicesScroll() {
       if (kicker)  tl.to(kicker,  { autoAlpha: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.3);
       if (items.length) tl.to(items, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power2.out", stagger: 0.09 }, 0.55);
     }
+  });
+
+  // Underline: enter L→R, exit continues L→R (origin swapped via class)
+  section.querySelectorAll(".svc__link").forEach(link => {
+    link.addEventListener("mouseenter", () => {
+      link.classList.remove("svc--leaving");
+      link.classList.add("svc--hovering");
+    });
+    link.addEventListener("mouseleave", () => {
+      link.classList.remove("svc--hovering");
+      link.classList.add("svc--leaving");
+    });
   });
 
   const panel = document.querySelector(".nf-services-panel");
